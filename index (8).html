@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Do It Like Stef</title>
+<style>
+  :root{
+    --bg:#0e0e10;
+    --bg2:#17171a;
+    --card:#1d1d21;
+    --line:#2c2c30;
+    --text:#f2f1ec;
+    --muted:#8c8b86;
+    --accent:#e6502e;
+    --accent2:#f2b134;
+    --green:#7fbf6a;
+    --danger:#e6502e;
+    --gold:#f2b134;
+    --silver:#c9ccd1;
+    --bronze:#c97a4a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing:antialiased;}
+  body{min-height:100vh; padding-bottom:90px;}
+
+  .wrap{max-width:480px;margin:0 auto;padding:0 16px;}
+
+  header.top{
+    padding:20px 16px 14px;
+    border-bottom:2px solid var(--line);
+    background:var(--bg2);
+    position:sticky;top:0;z-index:50;
+  }
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;}
+  .logo{
+    font-family:'Arial Black',Arial,sans-serif;
+    font-weight:900;
+    font-size:22px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    line-height:1;
+  }
+  .logo span{color:var(--accent);}
+  .tagline{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+  .me-pill{
+    background:var(--bg);border:1px solid var(--line);border-radius:20px;
+    padding:6px 12px;font-size:12px;font-weight:900;text-transform:uppercase;
+    letter-spacing:.5px;color:var(--accent2);
+  }
+
+  /* Tab nav */
+  nav.tabs{
+    display:flex;
+    background:var(--bg2);
+    border-bottom:2px solid var(--line);
+    position:sticky; top:65px; z-index:49;
+    overflow-x:auto;
+  }
+  nav.tabs button{
+    flex:1;
+    background:none;border:none;
+    color:var(--muted);
+    font-size:11px;
+    font-weight:900;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    padding:12px 2px;
+    cursor:pointer;
+    border-bottom:3px solid transparent;
+    white-space:nowrap;
+  }
+  nav.tabs button.active{
+    color:var(--text);
+    border-bottom:3px solid var(--accent);
+  }
+
+  main{padding:18px 0 0;}
+  .screen{display:none;}
+  .screen.active{display:block;}
+
+  h2.section-title{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    color:var(--accent2);
+    font-weight:900;
+    margin:0 0 12px;
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    margin-bottom:14px;
+  }
+
+  /* Exercise picker */
+  .ex-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .ex-card{
+    background:var(--card);
+    border:2px solid var(--line);
+    border-radius:var(--radius);
+    padding:12px;
+    cursor:pointer;
+    transition:border-color .15s, background .15s;
+  }
+  .ex-card.selected{
+    border-color:var(--accent);
+    background:#241a16;
+  }
+  .ex-icon{font-size:26px;margin-bottom:6px;display:block;}
+  .ex-name{font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.5px;}
+
+  .ex-config{
+    background:var(--bg2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 12px;
+    margin-top:8px;
+  }
+  .ex-config .ex-config-name{font-weight:900;font-size:13px;text-transform:uppercase;margin-bottom:8px;}
+  .ex-config-rows{display:flex;flex-direction:column;gap:8px;}
+  .ex-config-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .ex-config-row label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:900;}
+  .stepper{display:flex;align-items:center;gap:8px;}
+  .stepper button{
+    width:30px;height:30px;border-radius:8px;
+    border:1px solid var(--line);background:var(--bg);color:var(--text);
+    font-size:16px;font-weight:900;cursor:pointer;flex-shrink:0;
+  }
+  .stepper input{
+    width:50px;text-align:center;
+    background:transparent;border:none;color:var(--text);
+    font-size:16px;font-weight:900;
+    -moz-appearance: textfield;
+  }
+  .stepper input::-webkit-outer-spin-button,
+  .stepper input::-webkit-inner-spin-button{ -webkit-appearance: none; margin:0; }
+
+  /* Drag handles for ordering */
+  .order-list{display:flex;flex-direction:column;gap:8px;}
+  .order-item{
+    background:var(--bg2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 12px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .order-item .ord-left{display:flex;align-items:center;gap:10px;}
+  .ord-num{
+    background:var(--accent);color:#1a0d08;font-weight:900;
+    width:24px;height:24px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;
+  }
+  .ord-info{font-size:13px;}
+  .ord-info b{text-transform:uppercase;}
+  .ord-arrows{display:flex;gap:4px;}
+  .ord-arrows button{
+    background:var(--bg);border:1px solid var(--line);color:var(--text);
+    border-radius:6px;width:28px;height:28px;font-size:14px;cursor:pointer;
+  }
+
+  /* Global settings */
+  .field{margin-bottom:14px;}
+  .field label{
+    display:block;font-size:12px;text-transform:uppercase;letter-spacing:1px;
+    color:var(--muted);font-weight:900;margin-bottom:6px;
+  }
+  .field .stepper{justify-content:flex-start;}
+  .field input[type="text"]{
+    width:100%;
+    background:var(--bg2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    color:var(--text);
+    font-size:15px;
+    padding:10px 12px;
+  }
+  .field .stepper{
+    background:var(--bg2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:6px 10px;
+    display:inline-flex;
+  }
+  .field .stepper input{width:60px;}
+
+  .btn{
+    display:block;width:100%;
+    background:var(--accent);
+    color:#1a0d08;
+    border:none;
+    border-radius:12px;
+    padding:14px;
+    font-size:15px;
+    font-weight:900;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    cursor:pointer;
+    text-align:center;
+  }
+  .btn:disabled{opacity:.5;cursor:not-allowed;}
+  .btn.secondary{
+    background:var(--bg2);
+    color:var(--text);
+    border:1px solid var(--line);
+  }
+  .btn.ghost{
+    background:transparent;
+    color:var(--accent2);
+    border:1px solid var(--line);
+  }
+  .btn.danger{
+    background:transparent;
+    color:var(--danger);
+    border:1px solid var(--line);
+  }
+  .btn-row{display:flex;gap:10px;margin-top:10px;}
+  .btn-row .btn{flex:1;}
+
+  /* Sessions list */
+  .sess-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px 16px;
+    margin-bottom:10px;
+  }
+  .sess-name{font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;}
+  .sess-author{font-size:11px;color:var(--accent2);text-transform:uppercase;letter-spacing:.5px;font-weight:900;margin-bottom:4px;}
+  .sess-meta{font-size:12px;color:var(--muted);margin-bottom:10px;}
+  .sess-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+  .tag{
+    background:var(--bg2);border:1px solid var(--line);
+    border-radius:8px;padding:4px 8px;font-size:11px;
+    text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:900;
+  }
+
+  .empty{
+    text-align:center;color:var(--muted);padding:40px 10px;font-size:14px;
+  }
+  .empty .ex-icon{font-size:40px;display:block;margin-bottom:10px;}
+
+  /* Player */
+  .player-wrap{text-align:center;padding:10px 0 0;}
+  .player-phase{
+    font-size:12px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--muted);font-weight:900;margin-bottom:6px;
+  }
+  .player-phase.rest{color:var(--accent2);}
+  .player-phase.work{color:var(--green);}
+  .player-exercise{
+    font-size:30px;font-weight:900;text-transform:uppercase;
+    letter-spacing:1px;margin-bottom:4px;line-height:1.1;
+  }
+  .player-reps{
+    font-size:60px;font-weight:900;line-height:1;margin:14px 0 4px;
+    font-family:'Arial Black',Arial,sans-serif;
+  }
+  .player-reps.rest{color:var(--accent2);}
+  .player-weight{font-size:16px;color:var(--accent2);font-weight:900;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;}
+  .player-sub{color:var(--muted);font-size:13px;margin-bottom:18px;}
+  .player-progress{
+    height:6px;background:var(--bg2);border-radius:4px;overflow:hidden;margin-bottom:24px;
+  }
+  .player-progress-bar{height:100%;background:var(--accent);width:0%;transition:width .25s linear;}
+  .player-controls{display:flex;gap:10px;justify-content:center;margin-bottom:10px;}
+  .player-controls .btn{flex:1;}
+  .player-list{
+    text-align:left;margin-top:24px;
+    border-top:1px solid var(--line);padding-top:14px;
+  }
+  .player-list .step-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:8px 0;font-size:13px;border-bottom:1px solid var(--bg2);
+  }
+  .player-list .step-row.current{color:var(--accent);font-weight:900;}
+  .player-list .step-row.done{color:var(--muted); text-decoration:line-through;}
+
+  .save-banner{
+    position:fixed;bottom:0;left:0;right:0;
+    background:var(--accent);color:#1a0d08;
+    text-align:center;padding:12px;font-weight:900;
+    text-transform:uppercase;letter-spacing:1px;
+    font-size:13px;
+    display:none;
+    z-index:100;
+  }
+  .save-banner.show{display:block;}
+
+  .hidden{display:none !important;}
+
+  .small-note{font-size:12px;color:var(--muted);margin-top:-4px;margin-bottom:14px;}
+
+  /* Stats grid */
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .stat-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:14px;
+    text-align:center;
+  }
+  .stat-num{
+    font-size:28px;font-weight:900;line-height:1;
+    color:var(--accent2);
+    font-family:'Arial Black',Arial,sans-serif;
+  }
+  .stat-label{
+    font-size:11px;text-transform:uppercase;letter-spacing:1px;
+    color:var(--muted);margin-top:6px;font-weight:900;
+  }
+
+  /* Streak banner */
+  .streak-banner{
+    background:linear-gradient(135deg, var(--accent), #c43d1f);
+    border-radius:var(--radius);
+    padding:16px;
+    display:flex;align-items:center;gap:14px;
+    margin-bottom:14px;
+  }
+  .streak-fire{font-size:36px;line-height:1;}
+  .streak-text b{display:block;font-size:22px;font-weight:900;color:#fff;}
+  .streak-text span{font-size:12px;color:rgba(255,255,255,.85);text-transform:uppercase;letter-spacing:1px;font-weight:900;}
+
+  /* Heatmap */
+  .heatmap-wrap{margin-bottom:14px;}
+  .heatmap-month-label{
+    font-size:11px;color:var(--accent2);text-transform:uppercase;
+    letter-spacing:1px;font-weight:900;margin-bottom:6px;
+  }
+  .heatmap{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:4px;
+    margin-bottom:4px;
+  }
+  .heatmap-day-labels{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:4px;
+    margin-bottom:8px;
+  }
+  .heatmap-day-labels span{
+    font-size:9px;color:var(--muted);text-transform:uppercase;
+    letter-spacing:.5px;font-weight:900;text-align:center;
+  }
+  .heat-cell{
+    aspect-ratio:1;
+    border-radius:5px;
+    background:var(--bg2);
+    border:1px solid var(--line);
+    display:flex;align-items:flex-end;justify-content:flex-start;
+    padding:2px 3px;
+    font-size:8px;color:var(--muted);font-weight:900;
+    cursor:default;position:relative;
+  }
+  .heat-cell.today{border-color:var(--accent2) !important; color:var(--accent2);}
+  .heat-cell.lvl1{background:#2a1f18;border-color:#2a1f18;color:#5a3a28;}
+  .heat-cell.lvl2{background:#7a3a22;border-color:#7a3a22;color:#f2b134;}
+  .heat-cell.lvl3{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .heat-cell.empty{opacity:0.2;}
+  .heatmap-legend{
+    display:flex;align-items:center;gap:6px;margin-bottom:14px;
+    font-size:10px;color:var(--muted);
+  }
+  .heatmap-legend .heat-cell{width:14px;height:14px;aspect-ratio:unset;padding:0;font-size:0;flex-shrink:0;}
+
+  /* History entries */
+  .hist-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:12px 16px;
+    margin-bottom:8px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .hist-left .hist-name{font-weight:900;text-transform:uppercase;font-size:14px;}
+  .hist-left .hist-date{font-size:11px;color:var(--muted);margin-top:2px;}
+  .hist-right{text-align:right;font-size:12px;color:var(--accent2);font-weight:900;}
+
+  /* Completion screen */
+  .complete-wrap{text-align:center;padding:10px 0;}
+  .complete-emoji{font-size:54px;margin-bottom:8px;}
+  .complete-title{
+    font-size:24px;font-weight:900;text-transform:uppercase;
+    letter-spacing:1px;margin-bottom:4px;
+  }
+  .complete-sub{color:var(--muted);font-size:13px;margin-bottom:20px;}
+  .complete-stats{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px;
+  }
+  .complete-msg{
+    font-size:14px;color:var(--accent2);font-weight:900;
+    text-transform:uppercase;letter-spacing:1px;margin-bottom:18px;
+  }
+
+  /* Onboarding */
+  .onboard-wrap{
+    max-width:480px;margin:0 auto;padding:40px 20px;
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+  }
+  .onboard-logo{
+    font-family:'Arial Black',Arial,sans-serif;font-weight:900;
+    font-size:32px;text-transform:uppercase;letter-spacing:1px;
+    text-align:center;margin-bottom:4px;
+  }
+  .onboard-logo span{color:var(--accent);}
+  .onboard-tagline{
+    text-align:center;color:var(--muted);font-size:12px;
+    letter-spacing:2px;text-transform:uppercase;margin-bottom:32px;
+  }
+  .onboard-toggle{
+    display:flex;background:var(--bg2);border-radius:12px;padding:4px;margin-bottom:20px;
+    border:1px solid var(--line);
+  }
+  .onboard-toggle button{
+    flex:1;background:none;border:none;color:var(--muted);
+    padding:10px;border-radius:9px;font-weight:900;font-size:13px;
+    text-transform:uppercase;letter-spacing:1px;cursor:pointer;
+  }
+  .onboard-toggle button.active{background:var(--accent);color:#1a0d08;}
+
+  /* Leaderboard */
+  .lb-filters{display:flex;gap:8px;margin-bottom:14px;}
+  .lb-filters button{
+    flex:1;background:var(--bg2);border:1px solid var(--line);color:var(--muted);
+    padding:10px;border-radius:10px;font-size:12px;font-weight:900;
+    text-transform:uppercase;letter-spacing:.5px;cursor:pointer;
+  }
+  .lb-filters button.active{background:var(--accent);color:#1a0d08;border-color:var(--accent);}
+  .lb-sort{display:flex;gap:8px;margin-bottom:14px;}
+  .lb-sort button{
+    flex:1;background:transparent;border:1px solid var(--line);color:var(--muted);
+    padding:8px;border-radius:10px;font-size:11px;font-weight:900;
+    text-transform:uppercase;letter-spacing:.5px;cursor:pointer;
+  }
+  .lb-sort button.active{color:var(--accent2);border-color:var(--accent2);}
+  .lb-row{
+    display:flex;align-items:center;gap:12px;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:12px 14px;margin-bottom:8px;
+  }
+  .lb-row.me{border-color:var(--accent);background:#241a16;}
+  .lb-rank{
+    font-size:18px;font-weight:900;width:32px;text-align:center;flex-shrink:0;
+    font-family:'Arial Black',Arial,sans-serif;
+  }
+  .lb-rank.r1{color:var(--gold);font-size:24px;}
+  .lb-rank.r2{color:var(--silver);font-size:20px;}
+  .lb-rank.r3{color:var(--bronze);font-size:20px;}
+  .lb-info{flex:1;}
+  .lb-name{font-weight:900;text-transform:uppercase;font-size:14px;letter-spacing:.5px;}
+  .lb-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+  .lb-val{text-align:right;}
+  .lb-val b{font-size:18px;color:var(--accent2);display:block;font-family:'Arial Black',Arial,sans-serif;}
+  .lb-val span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:900;}
+
+  /* Crew/share */
+  .invite-box{
+    background:var(--bg2);border:1px dashed var(--accent2);border-radius:10px;
+    padding:12px;font-size:12px;color:var(--accent2);word-break:break-all;
+    margin-bottom:10px; font-family:monospace;
+  }
+
+  .loading-overlay{
+    position:fixed;inset:0;background:rgba(14,14,16,.9);
+    display:flex;align-items:center;justify-content:center;z-index:200;
+    color:var(--muted);font-weight:900;text-transform:uppercase;letter-spacing:2px;font-size:13px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ONBOARDING SCREEN -->
+<div id="onboardScreen" class="onboard-wrap">
+  <div class="onboard-logo">DO IT LIKE <span>STEF</span></div>
+  <div class="onboard-tagline">Round-based workouts, with friends</div>
+
+  <div class="onboard-toggle">
+    <button id="toggleCreate" class="active">Create crew</button>
+    <button id="toggleJoin">Join crew</button>
+  </div>
+
+  <div id="createCrewForm">
+    <div class="field">
+      <label for="newCrewName">Crew name</label>
+      <input type="text" id="newCrewName" placeholder="e.g. Larnaka Lifters" />
+    </div>
+    <div class="field">
+      <label for="newNickname1">Your nickname</label>
+      <input type="text" id="newNickname1" placeholder="e.g. Stef" />
+    </div>
+    <button class="btn" id="createCrewBtn">Create crew</button>
+  </div>
+
+  <div id="joinCrewForm" class="hidden">
+    <div class="field">
+      <label for="joinCode">Invite code</label>
+      <input type="text" id="joinCode" placeholder="e.g. AB12CD" autocapitalize="characters" />
+    </div>
+    <div class="field">
+      <label for="newNickname2">Your nickname</label>
+      <input type="text" id="newNickname2" placeholder="e.g. Maria" />
+    </div>
+    <button class="btn" id="joinCrewBtn">Join crew</button>
+  </div>
+
+  <div id="onboardError" class="small-note" style="color:var(--accent);"></div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appRoot" class="hidden">
+
+<header class="top">
+  <div class="wrap">
+    <div>
+      <div class="logo">DO IT LIKE <span>STEF</span></div>
+      <div class="tagline" id="crewNameLabel">Crew</div>
+    </div>
+    <div class="me-pill" id="mePill">Me</div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-screen="build">Build</button>
+  <button class="tab-btn" data-screen="sessions">Sessions</button>
+  <button class="tab-btn" data-screen="player">Run</button>
+  <button class="tab-btn" data-screen="leaderboard">Leaders</button>
+  <button class="tab-btn" data-screen="history">History</button>
+  <button class="tab-btn" data-screen="crew">Crew</button>
+</nav>
+
+<main class="wrap">
+
+  <!-- BUILD SCREEN -->
+  <section class="screen active" id="screen-build">
+
+    <h2 class="section-title">1. Pick exercises</h2>
+    <div class="ex-grid" id="exGrid"></div>
+
+    <h2 class="section-title">2. Reps & weight per exercise</h2>
+    <div id="exConfigList"></div>
+    <div class="small-note" id="noExSelected">Pick at least one exercise above.</div>
+
+    <h2 class="section-title">3. Order of the round</h2>
+    <div class="order-list" id="orderList"></div>
+    <div class="small-note" id="noOrder"></div>
+
+    <h2 class="section-title">4. Round settings</h2>
+    <div class="card">
+      <div class="field">
+        <label for="totalSets">Total sets (rounds)</label>
+        <div class="stepper">
+          <button type="button" data-step="-1" data-target="totalSets">−</button>
+          <input type="number" id="totalSets" value="1" min="1" max="20" />
+          <button type="button" data-step="1" data-target="totalSets">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="restBetweenEx">Rest between exercises (sec)</label>
+        <div class="stepper">
+          <button type="button" data-step="-5" data-target="restBetweenEx">−</button>
+          <input type="number" id="restBetweenEx" value="15" min="0" max="600" step="5" />
+          <button type="button" data-step="5" data-target="restBetweenEx">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="restBetweenSets">Rest between sets / rounds (sec)</label>
+        <div class="stepper">
+          <button type="button" data-step="-5" data-target="restBetweenSets">−</button>
+          <input type="number" id="restBetweenSets" value="60" min="0" max="900" step="5" />
+          <button type="button" data-step="5" data-target="restBetweenSets">+</button>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">5. Name &amp; save</h2>
+    <div class="card">
+      <div class="field">
+        <label for="sessionName">Session name</label>
+        <input type="text" id="sessionName" placeholder="e.g. The Hardcore One" />
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="saveSessionBtn">Save session</button>
+        <button class="btn secondary" id="startNowBtn">Start now</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SESSIONS SCREEN -->
+  <section class="screen" id="screen-sessions">
+    <h2 class="section-title">Crew sessions</h2>
+    <div class="small-note">Saved by anyone in your crew — everyone can reuse them.</div>
+    <div id="sessionsList"></div>
+  </section>
+
+  <!-- PLAYER SCREEN -->
+  <section class="screen" id="screen-player">
+    <div id="playerEmpty" class="empty">
+      <span class="ex-icon">🏋️</span>
+      No active session.<br/>Build one or pick a saved session to start.
+    </div>
+    <div id="playerActive" class="player-wrap hidden">
+      <div class="player-phase" id="playerPhase">SET 1 / 1</div>
+      <div class="player-exercise" id="playerExercise">PUSH UPS</div>
+      <div class="player-reps" id="playerReps">50</div>
+      <div class="player-weight hidden" id="playerWeight"></div>
+      <div class="player-sub" id="playerSub">reps</div>
+      <div class="player-progress"><div class="player-progress-bar" id="playerProgressBar"></div></div>
+      <div class="player-controls">
+        <button class="btn secondary" id="prevStepBtn">Back</button>
+        <button class="btn" id="nextStepBtn">Done / Next</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn ghost" id="skipRestBtn">Skip rest</button>
+        <button class="btn danger" id="quitSessionBtn">Quit</button>
+      </div>
+      <div class="player-list" id="playerStepList"></div>
+    </div>
+    <div id="playerComplete" class="complete-wrap hidden"></div>
+  </section>
+
+  <!-- LEADERBOARD SCREEN -->
+  <section class="screen" id="screen-leaderboard">
+    <h2 class="section-title">Crew leaderboard</h2>
+    <div class="lb-filters">
+      <button class="lb-period active" data-period="week">This week</button>
+      <button class="lb-period" data-period="month">This month</button>
+      <button class="lb-period" data-period="all">All time</button>
+    </div>
+    <div class="lb-sort">
+      <button class="lb-sortbtn active" data-sort="reps">Total reps</button>
+      <button class="lb-sortbtn" data-sort="weight">Total kg</button>
+      <button class="lb-sortbtn" data-sort="workouts">Workouts</button>
+    </div>
+    <div id="leaderboardList"></div>
+  </section>
+
+  <!-- HISTORY SCREEN -->
+  <section class="screen" id="screen-history">
+    <h2 class="section-title">Your stats</h2>
+    <div id="streakBanner"></div>
+    <div class="stats-grid" id="overallStats"></div>
+
+    <h2 class="section-title">Last 28 days</h2>
+    <div class="heatmap-wrap">
+      <div class="heatmap-day-labels">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      </div>
+      <div class="heatmap" id="heatmap"></div>
+      <div class="heatmap-legend">
+        <div class="heat-cell"></div><span>No workout</span>
+        <div class="heat-cell lvl2"></div><span>1 workout</span>
+        <div class="heat-cell lvl3"></div><span>2+ workouts</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">Recent sessions</h2>
+    <div id="historyList"></div>
+  </section>
+
+  <!-- CREW SCREEN -->
+  <section class="screen" id="screen-crew">
+    <h2 class="section-title">Your crew</h2>
+    <div class="card">
+      <div class="field">
+        <label>Crew name</label>
+        <div id="crewNameDisplay" style="font-size:18px;font-weight:900;text-transform:uppercase;"></div>
+      </div>
+      <div class="field">
+        <label>Invite link — share this with friends</label>
+        <div class="invite-box" id="inviteLink"></div>
+        <button class="btn secondary" id="copyInviteBtn">Copy invite link</button>
+      </div>
+      <div class="field">
+        <label>Invite code</label>
+        <div class="invite-box" id="inviteCode"></div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Members</h2>
+    <div id="membersList"></div>
+
+    <h2 class="section-title">This device</h2>
+    <div class="card">
+      <div class="small-note">You're signed in as <b id="myNicknameLabel"></b> in crew <b id="myCrewLabel"></b>.</div>
+      <button class="btn danger" id="leaveCrewBtn">Sign out / switch crew</button>
+    </div>
+  </section>
+
+</main>
+
+</div><!-- /appRoot -->
+
+<div class="save-banner" id="saveBanner">Saved!</div>
+<div id="loadingOverlay" class="loading-overlay hidden">Loading…</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+/* ======================================================================
+   CONFIG — fill these in after Supabase setup (see README)
+   ====================================================================== */
+const SUPABASE_URL = 'https://jomjknvphwftpeacmhpi.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_eZGS392M_p4EuDoGZIP8OA__kNWOoJ3';
+
+const sb = (SUPABASE_URL.startsWith('http'))
+  ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+
+/* ---------------- DATA ---------------- */
+
+const EXERCISES = [
+  { id:'pushups',   name:'Push ups',       icon:'💪', weighted:false },
+  { id:'pullups',   name:'Pull ups',       icon:'🧗', weighted:false },
+  { id:'abs',       name:'Abs',            icon:'🔥', weighted:false },
+  { id:'squats',    name:'Squats',         icon:'🦵', weighted:true  },
+  { id:'deadlifts', name:'Deadlifts',      icon:'🏋️', weighted:true  },
+  { id:'curls',     name:'Dumbbell curls', icon:'💪', weighted:true  },
+  { id:'rope',      name:'Jumping rope',   icon:'🪢', weighted:false },
+  { id:'burpees',   name:'Burpees',        icon:'🫀', weighted:false },
+  { id:'swings',    name:'KB/DB Swings',   icon:'🔄', weighted:true  },
+  { id:'handstand', name:'Handstand',      icon:'🤸', weighted:false },
+];
+
+// builder state
+let selectedExercises = {}; // id -> { reps, weight_kg }
+let exerciseOrder = [];     // array of ids, in round order
+
+// player state
+let player = {
+  session: null,
+  steps: [],
+  currentIndex: 0,
+  timer: null,
+  remaining: 0,
+};
+
+// local identity
+const ID_KEY = 'doitlikestef_identity'; // { crewId, crewName, inviteCode, memberId, nickname }
+
+/* ---------------- IDENTITY / ONBOARDING ---------------- */
+
+function getIdentity(){
+  try{
+    const raw = localStorage.getItem(ID_KEY);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+function setIdentity(id){
+  localStorage.setItem(ID_KEY, JSON.stringify(id));
+}
+function clearIdentity(){
+  localStorage.removeItem(ID_KEY);
+}
+
+function genInviteCode(){
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for(let i=0;i<6;i++) code += chars[Math.floor(Math.random()*chars.length)];
+  return code;
+}
+
+// Onboarding toggle
+document.getElementById('toggleCreate').addEventListener('click', ()=>{
+  document.getElementById('toggleCreate').classList.add('active');
+  document.getElementById('toggleJoin').classList.remove('active');
+  document.getElementById('createCrewForm').classList.remove('hidden');
+  document.getElementById('joinCrewForm').classList.add('hidden');
+});
+document.getElementById('toggleJoin').addEventListener('click', ()=>{
+  document.getElementById('toggleJoin').classList.add('active');
+  document.getElementById('toggleCreate').classList.remove('active');
+  document.getElementById('joinCrewForm').classList.remove('hidden');
+  document.getElementById('createCrewForm').classList.add('hidden');
+});
+
+function showOnboardError(msg){
+  document.getElementById('onboardError').textContent = msg;
+}
+
+document.getElementById('createCrewBtn').addEventListener('click', async ()=>{
+  const crewName = document.getElementById('newCrewName').value.trim();
+  const nickname = document.getElementById('newNickname1').value.trim();
+  if(!crewName || !nickname){
+    showOnboardError('Please fill in both fields.');
+    return;
+  }
+  if(!sb){ showOnboardError('Backend not configured yet — see setup instructions.'); return; }
+
+  showLoading(true);
+  try{
+    const inviteCode = genInviteCode();
+    const { data: crew, error: crewErr } = await sb.from('crews')
+      .insert({ name: crewName, invite_code: inviteCode })
+      .select().single();
+    if(crewErr) throw crewErr;
+
+    const { data: member, error: memErr } = await sb.from('members')
+      .insert({ crew_id: crew.id, nickname })
+      .select().single();
+    if(memErr) throw memErr;
+
+    setIdentity({ crewId: crew.id, crewName: crew.name, inviteCode: crew.invite_code, memberId: member.id, nickname: member.nickname });
+    initApp();
+  }catch(e){
+    showOnboardError(e.message || 'Something went wrong.');
+  }finally{
+    showLoading(false);
+  }
+});
+
+document.getElementById('joinCrewBtn').addEventListener('click', async ()=>{
+  let code = document.getElementById('joinCode').value.trim().toUpperCase();
+  const nickname = document.getElementById('newNickname2').value.trim();
+  if(!code || !nickname){
+    showOnboardError('Please fill in both fields.');
+    return;
+  }
+  if(!sb){ showOnboardError('Backend not configured yet — see setup instructions.'); return; }
+
+  showLoading(true);
+  try{
+    const { data: crew, error: crewErr } = await sb.from('crews')
+      .select('*').eq('invite_code', code).maybeSingle();
+    if(crewErr) throw crewErr;
+    if(!crew){ showOnboardError('No crew found with that invite code.'); showLoading(false); return; }
+
+    // check existing nickname in crew
+    const { data: existing } = await sb.from('members')
+      .select('*').eq('crew_id', crew.id).eq('nickname', nickname).maybeSingle();
+
+    let member = existing;
+    if(!member){
+      const { data: newMember, error: memErr } = await sb.from('members')
+        .insert({ crew_id: crew.id, nickname })
+        .select().single();
+      if(memErr) throw memErr;
+      member = newMember;
+    }
+
+    setIdentity({ crewId: crew.id, crewName: crew.name, inviteCode: crew.invite_code, memberId: member.id, nickname: member.nickname });
+    initApp();
+  }catch(e){
+    showOnboardError(e.message || 'Something went wrong.');
+  }finally{
+    showLoading(false);
+  }
+});
+
+function showLoading(show){
+  document.getElementById('loadingOverlay').classList.toggle('hidden', !show);
+}
+
+/* ---------------- APP INIT ---------------- */
+
+async function initApp(){
+  const id = getIdentity();
+  if(!id){
+    document.getElementById('onboardScreen').classList.remove('hidden');
+    document.getElementById('appRoot').classList.add('hidden');
+    return;
+  }
+  if(!sb){
+    showOnboardError('Backend not configured yet — see setup instructions in the README.');
+    document.getElementById('onboardScreen').classList.remove('hidden');
+    document.getElementById('appRoot').classList.add('hidden');
+    return;
+  }
+
+  document.getElementById('onboardScreen').classList.add('hidden');
+  document.getElementById('appRoot').classList.remove('hidden');
+
+  document.getElementById('crewNameLabel').textContent = id.crewName;
+  document.getElementById('mePill').textContent = id.nickname;
+  document.getElementById('crewNameDisplay').textContent = id.crewName;
+  document.getElementById('myNicknameLabel').textContent = id.nickname;
+  document.getElementById('myCrewLabel').textContent = id.crewName;
+
+  const inviteUrl = `${window.location.origin}${window.location.pathname}?join=${id.inviteCode}`;
+  document.getElementById('inviteLink').textContent = inviteUrl;
+  document.getElementById('inviteCode').textContent = id.inviteCode;
+
+  renderExGrid();
+  renderExConfig();
+  renderOrderList();
+  await renderSessionsList();
+  await renderMembersList();
+}
+
+document.getElementById('copyInviteBtn').addEventListener('click', ()=>{
+  const id = getIdentity();
+  const inviteUrl = `${window.location.origin}${window.location.pathname}?join=${id.inviteCode}`;
+  navigator.clipboard.writeText(inviteUrl).then(()=>{
+    showSaveBanner('Invite link copied!');
+  }).catch(()=>{
+    alert(inviteUrl);
+  });
+});
+
+document.getElementById('leaveCrewBtn').addEventListener('click', ()=>{
+  if(confirm('Sign out and switch crew? Your crew data stays on the server, only this device forgets it.')){
+    clearIdentity();
+    location.reload();
+  }
+});
+
+// Auto-fill join code from URL ?join=CODE
+(function checkJoinLink(){
+  const params = new URLSearchParams(window.location.search);
+  const joinCode = params.get('join');
+  if(joinCode && !getIdentity()){
+    document.getElementById('toggleJoin').click();
+    document.getElementById('joinCode').value = joinCode.toUpperCase();
+  }
+})();
+
+/* ---------------- TAB NAV ---------------- */
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', async ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('screen-'+btn.dataset.screen).classList.add('active');
+    if(btn.dataset.screen === 'sessions') await renderSessionsList();
+    if(btn.dataset.screen === 'history') await renderHistory();
+    if(btn.dataset.screen === 'leaderboard') await renderLeaderboard();
+    if(btn.dataset.screen === 'crew') await renderMembersList();
+  });
+});
+
+function goToTab(name){
+  document.querySelector(`.tab-btn[data-screen="${name}"]`).click();
+}
+
+/* ---------------- BUILD: EXERCISE GRID ---------------- */
+
+function renderExGrid(){
+  const grid = document.getElementById('exGrid');
+  grid.innerHTML = '';
+  EXERCISES.forEach(ex=>{
+    const card = document.createElement('div');
+    card.className = 'ex-card' + (selectedExercises[ex.id] !== undefined ? ' selected' : '');
+    card.innerHTML = `<span class="ex-icon">${ex.icon}</span><div class="ex-name">${ex.name}</div>`;
+    card.addEventListener('click', ()=>{
+      if(selectedExercises[ex.id] !== undefined){
+        delete selectedExercises[ex.id];
+        exerciseOrder = exerciseOrder.filter(id=>id!==ex.id);
+      } else {
+        selectedExercises[ex.id] = { reps: 10, weight_kg: ex.weighted ? 20 : 0 };
+        exerciseOrder.push(ex.id);
+      }
+      renderExGrid();
+      renderExConfig();
+      renderOrderList();
+    });
+    grid.appendChild(card);
+  });
+}
+
+/* ---------------- BUILD: REPS + WEIGHT CONFIG ---------------- */
+
+function renderExConfig(){
+  const list = document.getElementById('exConfigList');
+  const noEx = document.getElementById('noExSelected');
+  list.innerHTML = '';
+  const ids = Object.keys(selectedExercises);
+  noEx.style.display = ids.length === 0 ? 'block' : 'none';
+
+  ids.forEach(id=>{
+    const ex = EXERCISES.find(e=>e.id===id);
+    const cfg = selectedExercises[id];
+    const row = document.createElement('div');
+    row.className = 'ex-config';
+    row.innerHTML = `
+      <div class="ex-config-name">${ex.icon} ${ex.name}</div>
+      <div class="ex-config-rows">
+        <div class="ex-config-row">
+          <label>Reps</label>
+          <div class="stepper">
+            <button type="button" data-action="dec-reps" data-id="${id}">−</button>
+            <input type="number" data-field="reps" data-id="${id}" value="${cfg.reps}" min="1" max="999" />
+            <button type="button" data-action="inc-reps" data-id="${id}">+</button>
+          </div>
+        </div>
+        ${ex.weighted ? `
+        <div class="ex-config-row">
+          <label>Weight (kg)</label>
+          <div class="stepper">
+            <button type="button" data-action="dec-weight" data-id="${id}">−</button>
+            <input type="number" data-field="weight_kg" data-id="${id}" value="${cfg.weight_kg}" min="0" max="500" step="2.5" />
+            <button type="button" data-action="inc-weight" data-id="${id}">+</button>
+          </div>
+        </div>` : ''}
+      </div>
+    `;
+    list.appendChild(row);
+  });
+
+  list.querySelectorAll('button[data-action]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
+      const cfg = selectedExercises[id];
+      if(action === 'inc-reps') cfg.reps = Math.max(1, cfg.reps + 1);
+      if(action === 'dec-reps') cfg.reps = Math.max(1, cfg.reps - 1);
+      if(action === 'inc-weight') cfg.weight_kg = Math.max(0, +(cfg.weight_kg + 2.5).toFixed(1));
+      if(action === 'dec-weight') cfg.weight_kg = Math.max(0, +(cfg.weight_kg - 2.5).toFixed(1));
+      renderExConfig();
+      renderOrderList();
+    });
+  });
+  list.querySelectorAll('input[type="number"]').forEach(input=>{
+    input.addEventListener('change', ()=>{
+      const id = input.dataset.id;
+      const field = input.dataset.field;
+      let val = parseFloat(input.value);
+      if(isNaN(val) || val < 0) val = field === 'reps' ? 1 : 0;
+      selectedExercises[id][field] = val;
+      input.value = val;
+      renderOrderList();
+    });
+  });
+}
+
+/* ---------------- BUILD: ORDER LIST ---------------- */
+
+function renderOrderList(){
+  const list = document.getElementById('orderList');
+  const noOrder = document.getElementById('noOrder');
+  list.innerHTML = '';
+
+  if(exerciseOrder.length === 0){
+    noOrder.textContent = '';
+    return;
+  }
+  noOrder.textContent = 'This is the order your round will follow, set by set.';
+
+  exerciseOrder.forEach((id, idx)=>{
+    const ex = EXERCISES.find(e=>e.id===id);
+    const cfg = selectedExercises[id];
+    const weightLabel = ex.weighted && cfg.weight_kg > 0 ? ` @ ${cfg.weight_kg}kg` : '';
+    const row = document.createElement('div');
+    row.className = 'order-item';
+    row.innerHTML = `
+      <div class="ord-left">
+        <div class="ord-num">${idx+1}</div>
+        <div class="ord-info"><b>${ex.name}</b><br/>${cfg.reps} reps${weightLabel}</div>
+      </div>
+      <div class="ord-arrows">
+        <button type="button" data-action="up" data-idx="${idx}" ${idx===0?'disabled':''}>↑</button>
+        <button type="button" data-action="down" data-idx="${idx}" ${idx===exerciseOrder.length-1?'disabled':''}>↓</button>
+      </div>
+    `;
+    list.appendChild(row);
+  });
+
+  list.querySelectorAll('button[data-action]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const idx = parseInt(btn.dataset.idx);
+      const dir = btn.dataset.action === 'up' ? -1 : 1;
+      const newIdx = idx + dir;
+      if(newIdx < 0 || newIdx >= exerciseOrder.length) return;
+      [exerciseOrder[idx], exerciseOrder[newIdx]] = [exerciseOrder[newIdx], exerciseOrder[idx]];
+      renderOrderList();
+    });
+  });
+}
+
+/* ---------------- BUILD: STEPPER INPUTS (round settings) ---------------- */
+
+document.querySelectorAll('button[data-step]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const targetId = btn.dataset.target;
+    const input = document.getElementById(targetId);
+    const step = parseInt(btn.dataset.step);
+    let val = parseInt(input.value) + step;
+    const min = parseInt(input.min) || 0;
+    const max = parseInt(input.max) || 9999;
+    if(val < min) val = min;
+    if(val > max) val = max;
+    input.value = val;
+  });
+});
+
+/* ---------------- BUILD: SAVE / START ---------------- */
+
+function gatherSessionFromBuilder(){
+  if(exerciseOrder.length === 0){
+    alert('Pick at least one exercise first.');
+    return null;
+  }
+  const name = document.getElementById('sessionName').value.trim() || 'Unnamed session';
+  const totalSets = parseInt(document.getElementById('totalSets').value) || 1;
+  const restBetweenEx = parseInt(document.getElementById('restBetweenEx').value) || 0;
+  const restBetweenSets = parseInt(document.getElementById('restBetweenSets').value) || 0;
+
+  const exercises = exerciseOrder.map(id=>{
+    const ex = EXERCISES.find(e=>e.id===id);
+    const cfg = selectedExercises[id];
+    return { id: ex.id, name: ex.name, icon: ex.icon, reps: cfg.reps, weight_kg: cfg.weight_kg || 0 };
+  });
+
+  return {
+    name,
+    exercises,
+    totalSets,
+    restBetweenEx,
+    restBetweenSets,
+  };
+}
+
+document.getElementById('saveSessionBtn').addEventListener('click', async ()=>{
+  const session = gatherSessionFromBuilder();
+  if(!session) return;
+  const id = getIdentity();
+  showLoading(true);
+  try{
+    const { error } = await sb.from('session_templates').insert({
+      crew_id: id.crewId,
+      member_id: id.memberId,
+      name: session.name,
+      exercises: session.exercises,
+      total_sets: session.totalSets,
+      rest_between_ex: session.restBetweenEx,
+      rest_between_sets: session.restBetweenSets,
+    });
+    if(error) throw error;
+    showSaveBanner('Saved to crew!');
+    await renderSessionsList();
+  }catch(e){
+    alert('Error saving: ' + e.message);
+  }finally{
+    showLoading(false);
+  }
+});
+
+document.getElementById('startNowBtn').addEventListener('click', ()=>{
+  const session = gatherSessionFromBuilder();
+  if(!session) return;
+  startSession(session);
+});
+
+function showSaveBanner(text){
+  const banner = document.getElementById('saveBanner');
+  banner.textContent = text || 'Saved!';
+  banner.classList.add('show');
+  setTimeout(()=>banner.classList.remove('show'), 1500);
+}
+
+/* ---------------- SESSIONS LIST (crew-shared templates) ---------------- */
+
+async function renderSessionsList(){
+  const list = document.getElementById('sessionsList');
+  const id = getIdentity();
+  list.innerHTML = `<div class="empty">Loading…</div>`;
+
+  const { data: templates, error } = await sb.from('session_templates')
+    .select('*').eq('crew_id', id.crewId).order('created_at', { ascending: false });
+
+  if(error){
+    list.innerHTML = `<div class="empty">Error loading sessions.</div>`;
+    return;
+  }
+
+  // get member nicknames for "saved by"
+  const { data: members } = await sb.from('members').select('id, nickname').eq('crew_id', id.crewId);
+  const nicknameById = {};
+  (members || []).forEach(m=>nicknameById[m.id] = m.nickname);
+
+  list.innerHTML = '';
+  if(!templates || templates.length === 0){
+    list.innerHTML = `<div class="empty"><span class="ex-icon">📋</span>No saved sessions yet.<br/>Build one in the Build tab.</div>`;
+    return;
+  }
+
+  templates.forEach(sess=>{
+    const totalReps = sess.exercises.reduce((sum, e)=>sum + e.reps, 0) * sess.total_sets;
+    const totalWeight = sess.exercises.reduce((sum,e)=>sum + (e.weight_kg||0)*e.reps, 0) * sess.total_sets;
+    const card = document.createElement('div');
+    card.className = 'sess-card';
+    card.innerHTML = `
+      <div class="sess-name">${sess.name}</div>
+      <div class="sess-author">by ${nicknameById[sess.member_id] || 'crew member'}</div>
+      <div class="sess-meta">${sess.total_sets} set${sess.total_sets>1?'s':''} · ${sess.exercises.length} exercise${sess.exercises.length>1?'s':''} · ${totalReps} reps${totalWeight>0 ? ' · ' + totalWeight + 'kg total' : ''}</div>
+      <div class="sess-tags">
+        ${sess.exercises.map(e=>`<span class="tag">${e.icon} ${e.name} ×${e.reps}${e.weight_kg>0 ? ' @'+e.weight_kg+'kg' : ''}</span>`).join('')}
+      </div>
+      <div class="btn-row">
+        <button class="btn" data-action="start" data-id="${sess.id}">Start</button>
+        <button class="btn secondary" data-action="load" data-id="${sess.id}">Edit copy</button>
+        <button class="btn danger" data-action="delete" data-id="${sess.id}">Delete</button>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+
+  list.querySelectorAll('button[data-action]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const tid = btn.dataset.id;
+      const sess = templates.find(s=>s.id===tid);
+      if(btn.dataset.action === 'start'){
+        startSession({
+          name: sess.name,
+          exercises: sess.exercises,
+          totalSets: sess.total_sets,
+          restBetweenEx: sess.rest_between_ex,
+          restBetweenSets: sess.rest_between_sets,
+        });
+      } else if(btn.dataset.action === 'load'){
+        loadSessionIntoBuilder(sess);
+        goToTab('build');
+      } else if(btn.dataset.action === 'delete'){
+        if(confirm(`Delete "${sess.name}" for the whole crew?`)){
+          showLoading(true);
+          const { error } = await sb.from('session_templates').delete().eq('id', tid);
+          showLoading(false);
+          if(error){ alert('Error: ' + error.message); return; }
+          await renderSessionsList();
+        }
+      }
+    });
+  });
+}
+
+function loadSessionIntoBuilder(sess){
+  selectedExercises = {};
+  exerciseOrder = [];
+  sess.exercises.forEach(e=>{
+    selectedExercises[e.id] = { reps: e.reps, weight_kg: e.weight_kg || 0 };
+    exerciseOrder.push(e.id);
+  });
+  document.getElementById('totalSets').value = sess.total_sets;
+  document.getElementById('restBetweenEx').value = sess.rest_between_ex;
+  document.getElementById('restBetweenSets').value = sess.rest_between_sets;
+  document.getElementById('sessionName').value = sess.name;
+  renderExGrid();
+  renderExConfig();
+  renderOrderList();
+}
+
+/* ---------------- SOUND ---------------- */
+
+let audioCtx = null;
+function playBeep(freq=880, duration=0.15, delay=0){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const startTime = audioCtx.currentTime + delay;
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.exponentialRampToValueAtTime(0.3, startTime + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+    osc.start(startTime);
+    osc.stop(startTime + duration + 0.02);
+  }catch(e){ /* audio not available */ }
+}
+function playRestEndSound(){
+  playBeep(660, 0.12, 0);
+  playBeep(880, 0.12, 0.15);
+  playBeep(1100, 0.18, 0.3);
+}
+function playCountdownTick(){
+  playBeep(520, 0.06, 0);
+}
+function playCompleteFanfare(){
+  playBeep(523, 0.15, 0);
+  playBeep(659, 0.15, 0.15);
+  playBeep(784, 0.15, 0.3);
+  playBeep(1047, 0.3, 0.45);
+}
+
+/* ---------------- PLAYER ---------------- */
+
+function buildSteps(session){
+  const steps = [];
+  for(let set=1; set<=session.totalSets; set++){
+    session.exercises.forEach((ex, idx)=>{
+      steps.push({
+        type:'work',
+        exId: ex.id,
+        exName: ex.name,
+        icon: ex.icon,
+        reps: ex.reps,
+        weight_kg: ex.weight_kg || 0,
+        setNumber: set,
+      });
+      const isLastExInSet = idx === session.exercises.length - 1;
+      if(!isLastExInSet && session.restBetweenEx > 0){
+        steps.push({ type:'rest', seconds: session.restBetweenEx, setNumber: set, label:'Rest before next exercise' });
+      }
+    });
+    const isLastSet = set === session.totalSets;
+    if(!isLastSet && session.restBetweenSets > 0){
+      steps.push({ type:'rest', seconds: session.restBetweenSets, setNumber: set, label:'Rest before next set' });
+    }
+  }
+  return steps;
+}
+
+function startSession(session){
+  player.session = session;
+  player.steps = buildSteps(session);
+  player.currentIndex = 0;
+  clearTimer();
+  goToTab('player');
+  document.getElementById('playerEmpty').classList.add('hidden');
+  document.getElementById('playerActive').classList.remove('hidden');
+  document.getElementById('playerComplete').classList.add('hidden');
+  renderCurrentStep();
+}
+
+function clearTimer(){
+  if(player.timer){
+    clearInterval(player.timer);
+    player.timer = null;
+  }
+}
+
+function renderCurrentStep(){
+  clearTimer();
+  const step = player.steps[player.currentIndex];
+  const phaseEl = document.getElementById('playerPhase');
+  const exEl = document.getElementById('playerExercise');
+  const repsEl = document.getElementById('playerReps');
+  const weightEl = document.getElementById('playerWeight');
+  const subEl = document.getElementById('playerSub');
+  const skipBtn = document.getElementById('skipRestBtn');
+  const progressBar = document.getElementById('playerProgressBar');
+
+  if(!step){
+    document.getElementById('playerActive').classList.add('hidden');
+    document.getElementById('playerComplete').classList.remove('hidden');
+    renderCompletionScreen();
+    return;
+  }
+
+  document.getElementById('playerActive').classList.remove('hidden');
+  document.getElementById('playerComplete').classList.add('hidden');
+
+  document.getElementById('nextStepBtn').textContent = 'Done / Next';
+  document.getElementById('nextStepBtn').onclick = goNextStep;
+
+  const totalSteps = player.steps.length;
+  progressBar.style.width = Math.round((player.currentIndex / totalSteps) * 100) + '%';
+
+  if(step.type === 'work'){
+    phaseEl.textContent = `SET ${step.setNumber} / ${player.session.totalSets}`;
+    phaseEl.className = 'player-phase work';
+    exEl.textContent = `${step.icon} ${step.exName}`;
+    repsEl.textContent = step.reps;
+    repsEl.className = 'player-reps';
+    subEl.textContent = 'reps — tap done when finished';
+    if(step.weight_kg > 0){
+      weightEl.textContent = `@ ${step.weight_kg} kg`;
+      weightEl.classList.remove('hidden');
+    } else {
+      weightEl.classList.add('hidden');
+    }
+    skipBtn.classList.add('hidden');
+  } else {
+    phaseEl.textContent = `SET ${step.setNumber} / ${player.session.totalSets}`;
+    phaseEl.className = 'player-phase rest';
+    exEl.textContent = step.label || 'Rest';
+    repsEl.className = 'player-reps rest';
+    weightEl.classList.add('hidden');
+    subEl.textContent = 'seconds remaining';
+    skipBtn.classList.remove('hidden');
+    startRestTimer(step.seconds);
+  }
+
+  renderStepList();
+}
+
+function startRestTimer(seconds){
+  player.remaining = seconds;
+  const repsEl = document.getElementById('playerReps');
+  repsEl.textContent = player.remaining;
+  player.timer = setInterval(()=>{
+    player.remaining--;
+    if(player.remaining <= 0){
+      clearTimer();
+      playRestEndSound();
+      goNextStep();
+      return;
+    }
+    if(player.remaining <= 3){
+      playCountdownTick();
+    }
+    repsEl.textContent = player.remaining;
+  }, 1000);
+}
+
+function goNextStep(){
+  clearTimer();
+  player.currentIndex++;
+  renderCurrentStep();
+}
+
+document.getElementById('prevStepBtn').addEventListener('click', ()=>{
+  if(player.currentIndex > 0){
+    player.currentIndex--;
+    renderCurrentStep();
+  }
+});
+
+document.getElementById('skipRestBtn').addEventListener('click', ()=>{
+  goNextStep();
+});
+
+document.getElementById('quitSessionBtn').addEventListener('click', ()=>{
+  if(confirm('Quit this session? Progress will be lost.')){
+    resetPlayer();
+    goToTab('sessions');
+  }
+});
+
+function renderStepList(){
+  const list = document.getElementById('playerStepList');
+  list.innerHTML = '';
+  player.steps.forEach((step, idx)=>{
+    const row = document.createElement('div');
+    let cls = 'step-row';
+    if(idx === player.currentIndex) cls += ' current';
+    else if(idx < player.currentIndex) cls += ' done';
+    row.className = cls;
+    if(step.type === 'work'){
+      const weightLabel = step.weight_kg > 0 ? ` @${step.weight_kg}kg` : '';
+      row.innerHTML = `<span>${step.icon} ${step.exName}</span><span>${step.reps} reps${weightLabel} · set ${step.setNumber}</span>`;
+    } else {
+      row.innerHTML = `<span>⏱ ${step.label}</span><span>${step.seconds}s</span>`;
+    }
+    list.appendChild(row);
+  });
+}
+
+/* ---------------- COMPLETION SCREEN ---------------- */
+
+const MOTIVATIONAL_MESSAGES = [
+  "Do it like Stef. You just did.",
+  "Streak's alive. Keep feeding it.",
+  "That's reps in the bank.",
+  "Future you says thanks.",
+  "Logged. Filed. Crushed.",
+  "Another one for the books.",
+  "Crew leaderboard just got tougher.",
+];
+
+async function renderCompletionScreen(){
+  const session = player.session;
+  const totalReps = session.exercises.reduce((sum,e)=>sum + e.reps, 0) * session.totalSets;
+  const totalWeight = session.exercises.reduce((sum,e)=>sum + (e.weight_kg||0)*e.reps, 0) * session.totalSets;
+
+  const msg = MOTIVATIONAL_MESSAGES[Math.floor(Math.random()*MOTIVATIONAL_MESSAGES.length)];
+
+  const container = document.getElementById('playerComplete');
+  container.innerHTML = `
+    <div class="complete-emoji">🏆</div>
+    <div class="complete-title">Session complete</div>
+    <div class="complete-sub">${session.name}</div>
+    <div class="complete-msg">${msg}</div>
+    <div class="complete-stats">
+      <div class="stat-card"><div class="stat-num">${session.totalSets}</div><div class="stat-label">Sets done</div></div>
+      <div class="stat-card"><div class="stat-num">${totalReps}</div><div class="stat-label">Total reps</div></div>
+      <div class="stat-card"><div class="stat-num">${session.exercises.length}</div><div class="stat-label">Exercises</div></div>
+      <div class="stat-card"><div class="stat-num">${totalWeight}</div><div class="stat-label">Total kg moved</div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="completeDoneBtn">Back to sessions</button>
+      <button class="btn secondary" id="completeRepeatBtn">Repeat</button>
+    </div>
+    <div style="margin-top:10px;">
+      <button class="btn ghost" id="addToCalendarBtn">📅 Add to Calendar</button>
+    </div>
+  `;
+
+  document.getElementById('completeDoneBtn').addEventListener('click', ()=>{
+    resetPlayer();
+    goToTab('history');
+  });
+  document.getElementById('completeRepeatBtn').addEventListener('click', ()=>{
+    const sess = player.session;
+    resetPlayer();
+    startSession(sess);
+  });
+  document.getElementById('addToCalendarBtn').addEventListener('click', ()=>{
+    downloadICS(session, totalReps, totalWeight);
+  });
+
+  playCompleteFanfare();
+
+  // log to backend
+  const id = getIdentity();
+  showLoading(true);
+  try{
+    await sb.from('workout_logs').insert({
+      crew_id: id.crewId,
+      member_id: id.memberId,
+      member_nickname: id.nickname,
+      session_name: session.name,
+      exercises: session.exercises,
+      total_sets: session.totalSets,
+      total_reps: totalReps,
+      total_weight_kg: totalWeight,
+    });
+  }catch(e){
+    console.error('Failed to log workout', e);
+  }finally{
+    showLoading(false);
+  }
+}
+
+function resetPlayer(){
+  clearTimer();
+  player.session = null;
+  player.steps = [];
+  player.currentIndex = 0;
+  document.getElementById('playerEmpty').classList.remove('hidden');
+  document.getElementById('playerActive').classList.add('hidden');
+  document.getElementById('playerComplete').classList.add('hidden');
+}
+
+/* ---------------- CALENDAR EXPORT ---------------- */
+
+function toICSDate(d){
+  return d.toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+}
+
+function downloadICS(session, totalReps, totalWeight){
+  const now = new Date();
+  const end = new Date(now.getTime() + 60 * 60 * 1000); // assume ~1 hour duration
+
+  const exLines = session.exercises.map(e=>`${e.name}: ${e.reps} reps${e.weight_kg > 0 ? ' @ ' + e.weight_kg + 'kg' : ''}`).join('\\n');
+  const summary = `Do It Like Stef: ${session.name}`;
+  const description = `${session.totalSets} set${session.totalSets!==1?'s':''} · ${totalReps} total reps${totalWeight > 0 ? ' · ' + Math.round(totalWeight) + 'kg moved' : ''}\\n\\nExercises:\\n${exLines}`;
+
+  const uid = `doitlikestef-${now.getTime()}@app`;
+
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Do It Like Stef//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    `UID:${uid}`,
+    `DTSTAMP:${toICSDate(now)}`,
+    `DTSTART:${toICSDate(now)}`,
+    `DTEND:${toICSDate(end)}`,
+    `SUMMARY:${summary}`,
+    `DESCRIPTION:${description}`,
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ].join('\r\n');
+
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `workout-${session.name.replace(/\s+/g, '-').toLowerCase()}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* ---------------- HISTORY / STREAKS (per-user, from backend) ---------------- */
+
+function dateKey(d){
+  return d.toISOString().slice(0,10);
+}
+
+function calculateStreak(history){
+  const daysWithWorkout = new Set(history.map(h=>dateKey(new Date(h.completed_at))));
+  let current = 0;
+  let cursor = new Date();
+  if(!daysWithWorkout.has(dateKey(cursor))){
+    cursor.setDate(cursor.getDate()-1);
+  }
+  while(daysWithWorkout.has(dateKey(cursor))){
+    current++;
+    cursor.setDate(cursor.getDate()-1);
+  }
+
+  const sortedDays = Array.from(daysWithWorkout).sort();
+  let best = 0, run = 0, prev = null;
+  sortedDays.forEach(dayStr=>{
+    const day = new Date(dayStr);
+    if(prev){
+      const diff = (day - prev) / (1000*60*60*24);
+      if(diff === 1){ run++; } else { run = 1; }
+    } else {
+      run = 1;
+    }
+    if(run > best) best = run;
+    prev = day;
+  });
+
+  return { current, best, totalDays: daysWithWorkout.size };
+}
+
+async function renderHistory(){
+  const id = getIdentity();
+  const listEl = document.getElementById('historyList');
+  listEl.innerHTML = `<div class="empty">Loading…</div>`;
+
+  const { data: history, error } = await sb.from('workout_logs')
+    .select('*').eq('member_id', id.memberId).order('completed_at', { ascending: false }).limit(200);
+
+  if(error){
+    listEl.innerHTML = `<div class="empty">Error loading history.</div>`;
+    return;
+  }
+
+  const streak = calculateStreak(history || []);
+
+  const banner = document.getElementById('streakBanner');
+  if(!history || history.length === 0){
+    banner.innerHTML = '';
+  } else {
+    banner.innerHTML = `
+      <div class="streak-banner">
+        <div class="streak-fire">🔥</div>
+        <div class="streak-text">
+          <b>${streak.current} day${streak.current!==1?'s':''}</b>
+          <span>current streak · best ${streak.best}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  const totalSessions = (history || []).length;
+  const totalReps = (history || []).reduce((sum,h)=>sum + h.total_reps, 0);
+  const totalSets = (history || []).reduce((sum,h)=>sum + h.total_sets, 0);
+  const totalWeight = (history || []).reduce((sum,h)=>sum + Number(h.total_weight_kg||0), 0);
+
+  document.getElementById('overallStats').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${totalSessions}</div><div class="stat-label">Workouts</div></div>
+    <div class="stat-card"><div class="stat-num">${totalReps.toLocaleString()}</div><div class="stat-label">Total reps</div></div>
+    <div class="stat-card"><div class="stat-num">${totalSets}</div><div class="stat-label">Total sets</div></div>
+    <div class="stat-card"><div class="stat-num">${Math.round(totalWeight).toLocaleString()}</div><div class="stat-label">Total kg moved</div></div>
+  `;
+
+  renderHeatmap(history || []);
+
+  if(!history || history.length === 0){
+    listEl.innerHTML = `<div class="empty"><span class="ex-icon">📅</span>No workouts logged yet.<br/>Finish a session to start your streak.</div>`;
+    return;
+  }
+  listEl.innerHTML = '';
+  history.slice(0, 20).forEach(h=>{
+    const d = new Date(h.completed_at);
+    const dateStr = d.toLocaleDateString(undefined, { weekday:'short', month:'short', day:'numeric' });
+    const timeStr = d.toLocaleTimeString(undefined, { hour:'numeric', minute:'2-digit' });
+    const card = document.createElement('div');
+    card.className = 'hist-card';
+    card.innerHTML = `
+      <div class="hist-left">
+        <div class="hist-name">${h.session_name}</div>
+        <div class="hist-date">${dateStr} · ${timeStr}</div>
+      </div>
+      <div class="hist-right">${h.total_reps} reps${h.total_weight_kg > 0 ? '<br/>' + Math.round(h.total_weight_kg) + 'kg total' : ''}</div>
+    `;
+    listEl.appendChild(card);
+  });
+}
+
+function renderHeatmap(history){
+  const daysWithWorkout = {};
+  history.forEach(h=>{
+    const key = dateKey(new Date(h.completed_at));
+    daysWithWorkout[key] = (daysWithWorkout[key] || 0) + 1;
+  });
+
+  const heatmap = document.getElementById('heatmap');
+  heatmap.innerHTML = '';
+
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const todayKey = dateKey(today);
+
+  // build 28 days ending today
+  const days = [];
+  for(let i = 27; i >= 0; i--){
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    days.push(d);
+  }
+
+  // find what day of week the first day is (Mon=0 ... Sun=6)
+  const firstDay = days[0];
+  const firstDow = (firstDay.getDay() + 6) % 7; // convert Sun=0 to Mon=0
+
+  // pad empty cells at start so grid aligns to correct weekday column
+  for(let i = 0; i < firstDow; i++){
+    const blank = document.createElement('div');
+    blank.className = 'heat-cell empty';
+    heatmap.appendChild(blank);
+  }
+
+  days.forEach(d=>{
+    const key = dateKey(d);
+    const count = daysWithWorkout[key] || 0;
+    const isToday = key === todayKey;
+    const cell = document.createElement('div');
+    let cls = 'heat-cell';
+    if(count >= 2) cls += ' lvl3';
+    else if(count === 1) cls += ' lvl2';
+    if(isToday) cls += ' today';
+    cell.className = cls;
+    cell.textContent = d.getDate();
+    // tooltip
+    const label = isToday ? 'Today' : d.toLocaleDateString(undefined, { weekday:'short', month:'short', day:'numeric' });
+    cell.title = `${label} — ${count} workout${count!==1?'s':''}`;
+    heatmap.appendChild(cell);
+  });
+}
+
+/* ---------------- LEADERBOARD ---------------- */
+
+let lbPeriod = 'week';
+let lbSort = 'reps';
+
+document.querySelectorAll('.lb-period').forEach(btn=>{
+  btn.addEventListener('click', async ()=>{
+    document.querySelectorAll('.lb-period').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    lbPeriod = btn.dataset.period;
+    await renderLeaderboard();
+  });
+});
+document.querySelectorAll('.lb-sortbtn').forEach(btn=>{
+  btn.addEventListener('click', async ()=>{
+    document.querySelectorAll('.lb-sortbtn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    lbSort = btn.dataset.sort;
+    await renderLeaderboard();
+  });
+});
+
+function periodStartDate(period){
+  const now = new Date();
+  if(period === 'week'){
+    const d = new Date(now);
+    const day = d.getDay(); // 0=Sun
+    const diffToMonday = (day === 0 ? -6 : 1) - day;
+    d.setDate(d.getDate() + diffToMonday);
+    d.setHours(0,0,0,0);
+    return d;
+  }
+  if(period === 'month'){
+    return new Date(now.getFullYear(), now.getMonth(), 1);
+  }
+  return null; // all time
+}
+
+async function renderLeaderboard(){
+  const id = getIdentity();
+  const listEl = document.getElementById('leaderboardList');
+  listEl.innerHTML = `<div class="empty">Loading…</div>`;
+
+  let query = sb.from('workout_logs').select('*').eq('crew_id', id.crewId);
+  const start = periodStartDate(lbPeriod);
+  if(start){
+    query = query.gte('completed_at', start.toISOString());
+  }
+  const { data: logs, error } = await query;
+
+  if(error){
+    listEl.innerHTML = `<div class="empty">Error loading leaderboard.</div>`;
+    return;
+  }
+
+  // aggregate by member
+  const agg = {};
+  (logs || []).forEach(l=>{
+    if(!agg[l.member_id]){
+      agg[l.member_id] = { nickname: l.member_nickname, reps:0, weight:0, workouts:0 };
+    }
+    agg[l.member_id].reps += l.total_reps;
+    agg[l.member_id].weight += Number(l.total_weight_kg || 0);
+    agg[l.member_id].workouts += 1;
+  });
+
+  let rows = Object.entries(agg).map(([memberId, v])=>({ memberId, ...v }));
+
+  if(rows.length === 0){
+    listEl.innerHTML = `<div class="empty"><span class="ex-icon">🏆</span>No workouts logged ${lbPeriod === 'all' ? 'yet' : 'this ' + lbPeriod}.<br/>Be the first!</div>`;
+    return;
+  }
+
+  const sortKey = lbSort === 'reps' ? 'reps' : lbSort === 'weight' ? 'weight' : 'workouts';
+  rows.sort((a,b)=>b[sortKey] - a[sortKey]);
+
+  const medals = ['r1','r2','r3'];
+  listEl.innerHTML = '';
+  rows.forEach((r, idx)=>{
+    const rankCls = medals[idx] || '';
+    const rankDisplay = idx===0 ? '🥇' : idx===1 ? '🥈' : idx===2 ? '🥉' : (idx+1);
+    const isMe = r.memberId === id.memberId;
+    const row = document.createElement('div');
+    row.className = 'lb-row' + (isMe ? ' me' : '');
+
+    let mainVal, mainLabel;
+    if(sortKey === 'reps'){ mainVal = r.reps.toLocaleString(); mainLabel = 'reps'; }
+    else if(sortKey === 'weight'){ mainVal = Math.round(r.weight).toLocaleString(); mainLabel = 'kg'; }
+    else { mainVal = r.workouts; mainLabel = 'workouts'; }
+
+    row.innerHTML = `
+      <div class="lb-rank ${rankCls}">${rankDisplay}</div>
+      <div class="lb-info">
+        <div class="lb-name">${r.nickname}${isMe ? ' (you)' : ''}</div>
+        <div class="lb-sub">${r.workouts} workout${r.workouts!==1?'s':''} · ${r.reps.toLocaleString()} reps · ${Math.round(r.weight).toLocaleString()}kg</div>
+      </div>
+      <div class="lb-val"><b>${mainVal}</b><span>${mainLabel}</span></div>
+    `;
+    listEl.appendChild(row);
+  });
+}
+
+/* ---------------- CREW / MEMBERS ---------------- */
+
+async function renderMembersList(){
+  const id = getIdentity();
+  const listEl = document.getElementById('membersList');
+  listEl.innerHTML = `<div class="empty">Loading…</div>`;
+
+  const { data: members, error } = await sb.from('members')
+    .select('*').eq('crew_id', id.crewId).order('created_at', { ascending: true });
+
+  if(error){
+    listEl.innerHTML = `<div class="empty">Error loading members.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = '';
+  (members || []).forEach(m=>{
+    const card = document.createElement('div');
+    card.className = 'sess-card';
+    card.style.display = 'flex';
+    card.style.justifyContent = 'space-between';
+    card.style.alignItems = 'center';
+    card.innerHTML = `
+      <div class="sess-name" style="margin:0;">${m.nickname}${m.id === id.memberId ? ' (you)' : ''}</div>
+      <div class="sess-meta" style="margin:0;">joined ${new Date(m.created_at).toLocaleDateString()}</div>
+    `;
+    listEl.appendChild(card);
+  });
+}
+
+/* ---------------- INIT ---------------- */
+
+initApp();
+</script>
+</body>
+</html>
